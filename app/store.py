@@ -116,8 +116,79 @@ def read(row, field):
     return json.loads(row[field])
 
 
+
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+class PostgresConnection:
+    def __init__(self, connection):
+        self.connection = connection
+
+    def execute(self, sql, params=()):
+        import psycopg
+        if sql.startswith("INSERT OR REPLACE INTO quotes"):
+            sql = sql.replace("INSERT OR REPLACE", "INSERT") + (
+                " ON CONFLICT (uid) DO UPDATE SET hash=EXCLUDED.hash,"
+                " rev=EXCLUDED.rev,snapshot=EXCLUDED.snapshot,"
+                " expires=EXCLUDED.expires,stage=EXCLUDED.stage"
+            )
+        elif sql.startswith("INSERT OR REPLACE INTO groups"):
+            sql = sql.replace("INSERT OR REPLACE", "INSERT") + (
+                " ON CONFLICT (uid) DO UPDATE SET hash=EXCLUDED.hash,"
+                " expires=EXCLUDED.expires"
+            )
+        try:
+            return self.connection.execute(sql.replace("?", "%s"), params)
+        except psycopg.IntegrityError as exc:
+            raise sqlite3.IntegrityError(str(exc)) from exc
+
+
+@contextmanager
+def postgres_tx(write=False):
+    import psycopg
+    from psycopg.rows import dict_row
+    with psycopg.connect(DATABASE_URL, row_factory=dict_row, connect_timeout=10) as con:
+        if write:
+            con.execute("SELECT pg_advisory_xact_lock(724813)")
+        yield PostgresConnection(con)
+
+
+def postgres_init():
+    with postgres_tx(True) as db:
+        schema = """
+        
+        CREATE TABLE IF NOT EXISTS users(
+            id TEXT PRIMARY KEY,email TEXT UNIQUE,password TEXT,profile TEXT NOT NULL,
+            kind TEXT NOT NULL,created DOUBLE PRECISION NOT NULL,chat TEXT NOT NULL DEFAULT '{}');
+        CREATE TABLE IF NOT EXISTS sessions(
+            hash TEXT PRIMARY KEY,uid TEXT NOT NULL REFERENCES users ON DELETE CASCADE,
+            scope TEXT NOT NULL,expires DOUBLE PRECISION NOT NULL);
+        CREATE TABLE IF NOT EXISTS cart(
+            uid TEXT PRIMARY KEY REFERENCES users ON DELETE CASCADE,rev INTEGER DEFAULT 0,
+            lines TEXT DEFAULT '{}',limits TEXT DEFAULT '{}');
+        CREATE TABLE IF NOT EXISTS quotes(
+            hash TEXT PRIMARY KEY,uid TEXT UNIQUE REFERENCES users ON DELETE CASCADE,
+            rev INTEGER,snapshot TEXT,expires DOUBLE PRECISION,stage TEXT);
+        CREATE TABLE IF NOT EXISTS orders(
+            id TEXT PRIMARY KEY,uid TEXT REFERENCES users ON DELETE CASCADE,receipt TEXT,
+            quote TEXT UNIQUE,created DOUBLE PRECISION,cancelled DOUBLE PRECISION,speed DOUBLE PRECISION);
+        CREATE INDEX IF NOT EXISTS history ON orders(uid,created DESC);
+        CREATE TABLE IF NOT EXISTS groups(
+            hash TEXT PRIMARY KEY,uid TEXT UNIQUE REFERENCES users ON DELETE CASCADE,expires DOUBLE PRECISION);
+        """
+        for statement in schema.split(";"):
+            if statement.strip():
+                db.execute(statement)
+        db.execute("DELETE FROM sessions WHERE expires<?", (time.time(),))
+        db.execute("DELETE FROM users WHERE kind!='member' AND created<?",
+                   (time.time() - 7 * 86400,))
+
+
 @contextmanager
 def tx(write=False):
+    if DATABASE_URL:
+        with postgres_tx(write) as db:
+            yield db
+        return
     con = sqlite3.connect(DB, timeout=8, isolation_level=None)
     con.row_factory = sqlite3.Row
     try:
@@ -133,6 +204,9 @@ def tx(write=False):
 
 
 def init():
+    if DATABASE_URL:
+        postgres_init()
+        return
     Path(DB).parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(DB) as db:
         db.executescript("""
