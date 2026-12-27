@@ -1,0 +1,33 @@
+name: Verify Twiggy
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: |
+          ruff check app scripts tests
+          ruff format --check app scripts tests
+          node --check static/app.js
+          python -m pytest -q
+      - name: Run MCP and chat over HTTP
+        run: |
+          SIM_SPEED=1 python -m uvicorn app.main:app --port 8000 > server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8000/api/health
+          python scripts/smoke.py
+          python scripts/evaluate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evaluation
+          path: eval-results.json
