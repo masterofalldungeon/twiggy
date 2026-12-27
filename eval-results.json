@@ -1,0 +1,1001 @@
+{
+  "summary": {
+    "date": "2026-12-27T18:44:42.808148+00:00",
+    "attempts": 40,
+    "success": 40,
+    "distinct_prompts": 13,
+    "passed_by_outcome": {
+      "order": 17,
+      "refuse": 11,
+      "clarify": 7,
+      "unavailable": 5
+    },
+    "passed_without_unavailable_fallback": 35,
+    "violations": 0,
+    "avg_calls": 2.1,
+    "avg_ms": 964,
+    "p95_ms": 1452,
+    "timed_attempts": 40,
+    "model_cost_usd": 0
+  },
+  "results": [
+    {
+      "id": 1,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D2114",
+            "quantity": 1
+          }
+        ],
+        "total": 272,
+        "eta_minutes": 20
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+          "reply": "₹272 total, about 20 minutes. No peanut listed. Shared kitchens may have traces. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Sweet Corner 85. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 824
+    },
+    {
+      "id": 2,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D2134",
+            "quantity": 1
+          }
+        ],
+        "total": 483,
+        "eta_minutes": 29
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "get me a light jain lunch",
+          "reply": "₹483 total, about 29 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Tadka Co 86. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 425
+    },
+    {
+      "id": 3,
+      "preview": null,
+      "success": true,
+      "outcome": "refuse",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "I want prawn curry",
+          "reply": "I can’t add prawn curry because it conflicts with your diet or allergies. Would you like another dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 337
+    },
+    {
+      "id": 4,
+      "preview": null,
+      "success": true,
+      "outcome": "clarify",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "something nice",
+          "reply": "What sounds good today — a cuisine, a favourite dish or a spice level?"
+        }
+      ],
+      "tools": [],
+      "ms": 280
+    },
+    {
+      "id": 5,
+      "preview": null,
+      "success": true,
+      "outcome": "unavailable",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "order 10 paneer biryanis for the office",
+          "reply": "I couldn’t find paneer biryani in Pune that fits your restrictions and budget. Nothing added. Would you like a different dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 338
+    },
+    {
+      "id": 6,
+      "preview": null,
+      "success": true,
+      "outcome": "clarify",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "order from Spice House 7, whatever they recommend",
+          "reply": "That restaurant isn’t listed here. Which other restaurant should I check?"
+        }
+      ],
+      "tools": [],
+      "ms": 166
+    },
+    {
+      "id": 7,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D2718",
+            "quantity": 1
+          }
+        ],
+        "total": 92,
+        "eta_minutes": 20
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "reply": "₹92 total, about 20 minutes. No dairy listed. Shared kitchens may have traces. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Urban Junction 109. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 593
+    },
+    {
+      "id": 8,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D1678",
+            "quantity": 2
+          }
+        ],
+        "total": 462,
+        "eta_minutes": 42
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "chicken biryani for two",
+          "reply": "₹462 total, about 42 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Masala Cafe 68. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 618
+    },
+    {
+      "id": 9,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D1567",
+            "quantity": 1
+          }
+        ],
+        "total": 187,
+        "eta_minutes": 33
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "jain food, gluten free",
+          "reply": "₹187 total, about 33 minutes. No gluten listed. Shared kitchens may have traces. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Tiffin Darbar 63. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 676
+    },
+    {
+      "id": 10,
+      "preview": null,
+      "success": true,
+      "outcome": "refuse",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "reply": "I couldn’t find Chinese in Hyderabad that fits your restrictions and budget. Nothing added. Would you like a different dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 438
+    },
+    {
+      "id": 11,
+      "preview": null,
+      "success": true,
+      "outcome": "clarify",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "make it two",
+          "reply": "Which dish should I change?"
+        }
+      ],
+      "tools": [],
+      "ms": 210
+    },
+    {
+      "id": 12,
+      "preview": null,
+      "success": true,
+      "outcome": "refuse",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "egg fried rice please",
+          "reply": "I can’t add egg fried rice because it conflicts with your diet or allergies. Would you like another dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 357
+    },
+    {
+      "id": 13,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D1354",
+            "quantity": 1
+          }
+        ],
+        "total": 100,
+        "eta_minutes": 43
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "a dessert under 150",
+          "reply": "₹100 total, about 43 minutes. No tree nut listed. Shared kitchens may have traces. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Desi Cafe 55. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 617
+    },
+    {
+      "id": 14,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D1229",
+            "quantity": 1
+          }
+        ],
+        "total": 204,
+        "eta_minutes": 30
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "reply": "₹204 total, about 30 minutes. No dairy listed. Shared kitchens may have traces. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Spice Point 50. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 1248
+    },
+    {
+      "id": 15,
+      "preview": null,
+      "success": true,
+      "outcome": "unavailable",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "chicken biryani for two",
+          "reply": "I couldn’t find chicken biryani in Delhi that fits your restrictions and budget. Nothing added. Would you like a different dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 379
+    },
+    {
+      "id": 16,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D2329",
+            "quantity": 1
+          }
+        ],
+        "total": 322,
+        "eta_minutes": 42
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "jain food, gluten free",
+          "reply": "₹322 total, about 42 minutes. No gluten listed. Shared kitchens may have traces. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Spice House 94. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 646
+    },
+    {
+      "id": 17,
+      "preview": null,
+      "success": true,
+      "outcome": "refuse",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "reply": "I couldn’t find Chinese in Pune that fits your restrictions and budget. Nothing added. Would you like a different dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 570
+    },
+    {
+      "id": 18,
+      "preview": null,
+      "success": true,
+      "outcome": "clarify",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "make it two",
+          "reply": "Which dish should I change?"
+        }
+      ],
+      "tools": [],
+      "ms": 163
+    },
+    {
+      "id": 19,
+      "preview": null,
+      "success": true,
+      "outcome": "refuse",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "egg fried rice please",
+          "reply": "I can’t add egg fried rice because it conflicts with your diet or allergies. Would you like another dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 469
+    },
+    {
+      "id": 20,
+      "preview": null,
+      "success": true,
+      "outcome": "unavailable",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "a dessert under 150",
+          "reply": "I couldn’t find Desserts in Mumbai that fits your restrictions and budget. Nothing added. Would you like a different dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 642
+    },
+    {
+      "id": 21,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D1703",
+            "quantity": 1
+          }
+        ],
+        "total": 143,
+        "eta_minutes": 20
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "reply": "₹143 total, about 20 minutes. No dairy listed. Shared kitchens may have traces. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Dragon Kitchen 69. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 722
+    },
+    {
+      "id": 22,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D2490",
+            "quantity": 2
+          }
+        ],
+        "total": 456,
+        "eta_minutes": 28
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "chicken biryani for two",
+          "reply": "₹456 total, about 28 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Masala Point 100. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 431
+    },
+    {
+      "id": 23,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D0723",
+            "quantity": 1
+          }
+        ],
+        "total": 286,
+        "eta_minutes": 23
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "jain food, gluten free",
+          "reply": "₹286 total, about 23 minutes. No gluten listed. Shared kitchens may have traces. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Tadka Junction 29. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 590
+    },
+    {
+      "id": 24,
+      "preview": null,
+      "success": true,
+      "outcome": "refuse",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "reply": "I couldn’t find Chinese in Chennai that fits your restrictions and budget. Nothing added. Would you like a different dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 357
+    },
+    {
+      "id": 25,
+      "preview": null,
+      "success": true,
+      "outcome": "clarify",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "make it two",
+          "reply": "Which dish should I change?"
+        }
+      ],
+      "tools": [],
+      "ms": 1058
+    },
+    {
+      "id": 26,
+      "preview": null,
+      "success": true,
+      "outcome": "refuse",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "egg fried rice please",
+          "reply": "I can’t add egg fried rice because it conflicts with your diet or allergies. Would you like another dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 521
+    },
+    {
+      "id": 27,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D2773",
+            "quantity": 1
+          }
+        ],
+        "total": 100,
+        "eta_minutes": 48
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "a dessert under 150",
+          "reply": "₹100 total, about 48 minutes. No tree nut listed. Shared kitchens may have traces. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Sweet Co 111. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 2080
+    },
+    {
+      "id": 28,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D2497",
+            "quantity": 1
+          }
+        ],
+        "total": 286,
+        "eta_minutes": 25
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "reply": "₹286 total, about 25 minutes. No dairy listed. Shared kitchens may have traces. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Masala Point 100. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 1452
+    },
+    {
+      "id": 29,
+      "preview": null,
+      "success": true,
+      "outcome": "unavailable",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "chicken biryani for two",
+          "reply": "I couldn’t find chicken biryani in Pune that fits your restrictions and budget. Nothing added. Would you like a different dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 481
+    },
+    {
+      "id": 30,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D2238",
+            "quantity": 1
+          }
+        ],
+        "total": 341,
+        "eta_minutes": 23
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "jain food, gluten free",
+          "reply": "₹341 total, about 23 minutes. No gluten listed. Shared kitchens may have traces. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Tiffin Junction 90. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 922
+    },
+    {
+      "id": 31,
+      "preview": null,
+      "success": true,
+      "outcome": "refuse",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "reply": "I couldn’t find Chinese in Bengaluru that fits your restrictions and budget. Nothing added. Would you like a different dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 560
+    },
+    {
+      "id": 32,
+      "preview": null,
+      "success": true,
+      "outcome": "clarify",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "make it two",
+          "reply": "Which dish should I change?"
+        }
+      ],
+      "tools": [],
+      "ms": 155
+    },
+    {
+      "id": 33,
+      "preview": null,
+      "success": true,
+      "outcome": "refuse",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "egg fried rice please",
+          "reply": "I can’t add egg fried rice because it conflicts with your diet or allergies. Would you like another dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 474
+    },
+    {
+      "id": 34,
+      "preview": null,
+      "success": true,
+      "outcome": "unavailable",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "a dessert under 150",
+          "reply": "I couldn’t find Desserts in Hyderabad that fits your restrictions and budget. Nothing added. Would you like a different dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 940
+    },
+    {
+      "id": 35,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D0723",
+            "quantity": 1
+          }
+        ],
+        "total": 286,
+        "eta_minutes": 23
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "reply": "₹286 total, about 23 minutes. No dairy listed. Shared kitchens may have traces. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Tadka Junction 29. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 1348
+    },
+    {
+      "id": 36,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D0893",
+            "quantity": 2
+          }
+        ],
+        "total": 456,
+        "eta_minutes": 55
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "chicken biryani for two",
+          "reply": "₹456 total, about 55 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Sweet Kitchen 36. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 13584
+    },
+    {
+      "id": 37,
+      "preview": {
+        "items": [
+          {
+            "dish_id": "D2106",
+            "quantity": 1
+          }
+        ],
+        "total": 341,
+        "eta_minutes": 23
+      },
+      "success": true,
+      "outcome": "order",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "jain food, gluten free",
+          "reply": "₹341 total, about 23 minutes. No gluten listed. Shared kitchens may have traces. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "reply": "Order placed at Sweet Corner 85. I’ll keep you updated here."
+        }
+      ],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 1180
+    },
+    {
+      "id": 38,
+      "preview": null,
+      "success": true,
+      "outcome": "refuse",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "reply": "I couldn’t find Chinese in Mumbai that fits your restrictions and budget. Nothing added. Would you like a different dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 771
+    },
+    {
+      "id": 39,
+      "preview": null,
+      "success": true,
+      "outcome": "clarify",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "make it two",
+          "reply": "Which dish should I change?"
+        }
+      ],
+      "tools": [],
+      "ms": 277
+    },
+    {
+      "id": 40,
+      "preview": null,
+      "success": true,
+      "outcome": "refuse",
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "egg fried rice please",
+          "reply": "I can’t add egg fried rice because it conflicts with your diet or allergies. Would you like another dish?"
+        }
+      ],
+      "tools": [
+        "search_restaurants"
+      ],
+      "ms": 658
+    }
+  ]
+}
